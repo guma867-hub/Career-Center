@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>База знаний Центра карьеры ВГШ MNU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Основная навигация">
+      <a class="brand" href="#home" aria-label="На главную">
+        <span class="brand-mark">ВГШ</span>
+        <span>
+          <strong>Центр карьеры</strong>
+          <small>Maqsut Narikbayev University</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav">
+        Меню
+      </button>
+
+      <div class="nav-links" id="mainNav">
+        <a href="#programs">Программы</a>
+        <a href="#situations">Типовые ситуации</a>
+        <a href="#documents">Документы</a>
+        <a href="#calendar">Календарь</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Высшая гуманитарная школа MNU</p>
+        <h1>Единая база знаний Центра карьеры, практики и трудоустройства ВГШ</h1>
+        <p class="lead">Локальный помощник для менеджеров: программы практик, документы, календарь, типовые маршруты решений и контакты ответственных сотрудников.</p>
+
+        <div class="global-search" role="search">
+          <label for="globalSearch">Общий поиск по сайту</label>
+          <div class="search-row">
+            <input id="globalSearch" type="search" placeholder="Введите программу, документ, ситуацию, вопрос или менеджера">
+            <button class="primary-button" id="clearSearch" type="button">Сбросить</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Быстрые действия">
+        <h2>Быстрый переход</h2>
+        <div class="quick-grid">
+          <a href="#program-applied-linguistics">Прикладная лингвистика</a>
+          <a href="#program-translation">Переводческое дело</a>
+          <a href="#program-tourism">Туризм</a>
+          <a href="#program-hospitality">Гостеприимство</a>
+          <a href="#program-psychology">Психология</a>
+          <a href="#documents">Документы</a>
+          <a href="#calendar">Академический календарь</a>
+          <a href="#situations">Типовые ситуации</a>
+          <a href="#contacts">Контакты менеджеров</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section search-results-section" id="searchResultsSection" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Поиск</p>
+        <h2>Результаты</h2>
+      </div>
+      <div class="result-list" id="searchResults" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="programs">
+      <div class="section-heading">
+        <p class="eyebrow">Образовательные программы</p>
+        <h2>Карточки программ</h2>
+      </div>
+      <div class="program-grid" id="programGrid"></div>
+    </section>
+
+    <section class="section section-muted" id="situations">
+      <div class="section-heading">
+        <p class="eyebrow">Маршруты решений</p>
+        <h2>Типовые ситуации</h2>
+      </div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Поиск по ситуациям</span>
+          <input id="situationSearch" type="search" placeholder="Например: приказ, документы, база практики">
+        </label>
+        <label class="field">
+          <span>Фильтр</span>
+          <select id="situationFilter"></select>
+        </label>
+      </div>
+
+      <div class="situation-grid" id="situationGrid"></div>
+    </section>
+
+    <section class="section" id="documents">
+      <div class="section-heading">
+        <p class="eyebrow">Шаблоны и формы</p>
+        <h2>Документы</h2>
+      </div>
+
+      <div class="toolbar">
+        <label class="field">
+          <span>Категория документа</span>
+          <select id="documentFilter"></select>
+        </label>
+      </div>
+
+      <div class="document-grid" id="documentGrid"></div>
+    </section>
+
+    <section class="section section-muted" id="calendar">
+      <div class="section-heading">
+        <p class="eyebrow">Сроки и контроль</p>
+        <h2>Академический календарь практик</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Образовательная программа</th>
+              <th>Вид практики</th>
+              <th>Курс</th>
+              <th>Период регистрации</th>
+              <th>Период прохождения</th>
+              <th>Срок сдачи документов</th>
+              <th>Срок защиты</th>
+              <th>Ответственный менеджер</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="section-heading">
+        <p class="eyebrow">Команда</p>
+        <h2>Контакты менеджеров</h2>
+      </div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </section>
+
+    <section class="section section-muted" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">Вопросы студентов</p>
+        <h2>FAQ</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Демо-версия локальной базы знаний. Все данные можно заменить в файле <strong>script.js</strong>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
